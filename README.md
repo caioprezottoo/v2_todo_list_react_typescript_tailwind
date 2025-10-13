@@ -1,73 +1,125 @@
-# React + TypeScript + Vite
+# TodoList
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, minimalist task management application built with React, TypeScript, and Tailwind CSS.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- ✅ Create, edit, and delete tasks
+- ✅ Mark tasks as complete/incomplete
+- ✅ Persistent storage using localStorage
+- ✅ Responsive design for mobile and desktop
+- ✅ Loading states and skeleton components
+- ✅ Component library showcase page
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+- **React**
+- **TypeScript**
+- **Vite**
+- **React Router**
+- **Tailwind CSS**
+- **Class Variance Authority (CVA)**
+- **use-local-storage**
 
-## Expanding the ESLint configuration
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Project Structure
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+src/
+├── assets/
+│   ├── icons/          # SVG icons
+│   └── images/         # Logo and images
+├── components/         # Reusable UI components
+│   ├── Badge.tsx
+│   ├── Button.tsx
+│   ├── ButtonIcon.tsx
+│   ├── Card.tsx
+│   ├── Container.tsx
+│   ├── Icon.tsx
+│   ├── InputCheckbox.tsx
+│   ├── InputText.tsx
+│   ├── Skeleton.tsx
+│   └── Text.tsx
+├── core-components/    # Application-specific components
+│   ├── Footer.tsx
+│   ├── Header.tsx
+│   ├── MainContent.tsx
+│   ├── TaskItem.tsx
+│   ├── TasksList.tsx
+│   └── TasksSummary.tsx
+├── hooks/             # Custom React hooks
+│   ├── UseTask.ts
+│   └── UseTasks.ts
+├── models/            # TypeScript interfaces and types
+│   └── Task.ts
+├── pages/             # Page components
+│   ├── LayoutMain.tsx
+│   ├── PageComponents.tsx
+│   └── PageHome.tsx
+├── variants/          # CVA variant definitions
+│   ├── badge-variants.ts
+│   ├── button-variants.ts
+│   ├── button-icon-variants.ts
+│   ├── card-variants.ts
+│   ├── container-variants.ts
+│   ├── icon-variants.ts
+│   ├── input-checkbox-variants.ts
+│   ├── input-text-variants.ts
+│   ├── skeleton-variants.ts
+│   └── text-variants.ts
+├── App.tsx
+├── main.tsx
+└── index.css
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Component Library
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+The project includes a comprehensive set of reusable components:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- **Badge** - Display counters and status indicators
+- **Button** - Primary action buttons with icon support
+- **ButtonIcon** - Icon-only buttons for compact UIs
+- **Card** - Container component with shadow and border
+- **Container** - Responsive page container
+- **Icon** - SVG icon wrapper with animation support
+- **InputCheckbox** - Custom styled checkbox
+- **InputText** - Text input with focus states
+- **Skeleton** - Loading state placeholders
+- **Text** - Typography component with variants
+
+## Design System
+
+### Colors
+
+- **Gray**: `100`, `200`, `300`, `400`
+- **Green**: `light`, `base`, `dark`
+- **Pink**: `light`, `base`, `dark`
+- **White**
+
+### Typography
+
+- `body-sm-bold` - 14px, semibold
+- `body-md` - 16px, normal
+- `body-md-bold` - 16px, semibold
+
+## Usage
+
+### Creating a Task
+
+1. Click the "Nova Tarefa" button
+2. Enter your task title
+3. Press Enter or click the check icon to save
+
+### Editing a Task
+
+1. Click the pencil icon on any task
+2. Modify the task title
+3. Press Enter or click the check icon to save
+
+### Completing a Task
+
+Click the checkbox next to any task to mark it as complete/incomplete.
+
+### Deleting a Task
+
+Click the trash icon on any task to delete it permanently.
